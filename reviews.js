@@ -7,12 +7,14 @@ window.HP_REVIEWS = [
     name: "Chrissy P.",
     date: "October 28, 2026",
     verified: true,
+    pups: "Viola",
     text: "Mariam is great! My dog loved her and I felt at ease while being out of town and knowing my dog was getting great walks and care. Would 10000% book again in a heartbeat.\n\nThank you so much!!",
   },
   {
     name: "India G.",
     date: "October 26, 2026",
     verified: true,
+    pups: "Margot",
     text: "Amazing, she's absolutely wonderful, will be booking again!",
   },
   {

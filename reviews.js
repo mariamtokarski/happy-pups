@@ -35,6 +35,7 @@ window.HP_REVIEWS = [
     name: "Max T.",
     date: "September 24, 2026",
     verified: true,
+    pups: "Lucky and Boots",
     text: "Mariam has cared for my pets on multiple occasions. She is responsible and caring and great with dogs as well as my cats and specialty fish. She is a great person who I now consider a friend. She is knowledgeable in biology, animal training, and behaviorism. I would highly recommend Mariam for petcare without reservations.",
   },
 ];

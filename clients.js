@@ -10,7 +10,7 @@ window.HP_BASE_RATES = [
   { service: "Walk · 30 min", detail: "+$10 each additional pup", price: 35 },
   { service: "Walk · 1 hour", detail: "+$20 each additional pup", price: 55 },
   { service: "Daycare", detail: "7am–7pm · late pickup $20/hr", price: 100 },
-  { service: "House sitting", detail: "per night", price: 125 },
+  { service: "House sitting", detail: "per night", price: 150 },
   { service: "Boarding", detail: "per night", price: 150 },
   // Set a number here once you've decided grooming pricing; null shows "Ask".
   { service: "Grooming", detail: "bath, brush & nail trim", price: null },
@@ -30,7 +30,10 @@ window.HP_CLIENTS = [
     dogs: ["Luna"],
     photo: "images/dogs/luna.jpg",
     focus: ["30% 35%"], // keeps her face in frame
-    owners: [{ id: "luna-1", label: "Owner", last4: "0001" }],
+    owners: [
+      { id: "luna-1", label: "Owner 1", last4: "0001" },
+      { id: "luna-2", label: "Owner 2", last4: "0009" },
+    ],
     rates: {}, // per-client overrides, e.g. { "Boarding": 140 }
   },
   {
@@ -54,10 +57,7 @@ window.HP_CLIENTS = [
     dogs: ["Khoda", "Frankie"],
     photo: ["images/dogs/khoda.jpg", "images/dogs/frankie.jpg"], // split cover
     focus: ["40% 62%", "center 30%"], // Khoda's face is low in the frame
-    owners: [
-      { id: "kf-1", label: "Owner 1", last4: "0004" },
-      { id: "kf-2", label: "Owner 2", last4: "0005" },
-    ],
+    owners: [{ id: "kf-1", label: "Owner", last4: "0004" }],
     rates: {},
   },
   {
@@ -76,7 +76,10 @@ window.HP_CLIENTS = [
     dogs: ["Kenya", "Nairobi"],
     photo: "images/dogs/kenya-nairobi.jpg?v=4",
     focus: ["center 45%"],
-    owners: [{ id: "kn-1", label: "Owner", last4: "0008" }],
+    owners: [
+      { id: "kn-1", label: "Owner 1", last4: "0008" },
+      { id: "kn-2", label: "Owner 2", last4: "0010" },
+    ],
     rates: {},
   },
 ];

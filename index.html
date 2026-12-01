@@ -111,8 +111,7 @@
         </div>
         <div class="actions">
           <button class="action" data-soon="AI booking assistant">Request a service <span>Next build</span></button>
-          <button class="action" data-soon="Live care updates">Live care updates <span>Next build</span></button>
-          <button class="action" data-soon="Notification settings">Notifications <span>Next build</span></button>
+          <button class="action" id="liveBtn">Service report <span id="liveTag">Live updates</span></button>
         </div>
       </div>
     </main>
@@ -218,12 +217,13 @@
 
   <div class="toast" id="toast" role="status"></div>
 
-  <script src="clients.js?v=12"></script>
+  <script src="clients.js?v=15"></script>
   <script src="reviews.js?v=10"></script>
   <script src="auth.js?v=4"></script>
   <script src="nav.js?v=5"></script>
   <script src="chat.js?v=4"></script>
-  <script src="current-clients.js?v=12"></script>
+  <script src="stays.js?v=2"></script>
+  <script src="current-clients.js?v=14"></script>
   <script>
     (function () {
       const $ = (id) => document.getElementById(id);
@@ -235,6 +235,25 @@
         <div class="price">${r.price == null ? "Ask" : "$" + r.price}</div></div>`).join("");
       $("publicServices").innerHTML = window.HP_SERVICES.map((s) =>
         `<li><strong style="color:var(--ink);font-weight:600">${s.name}</strong>: ${s.detail}</li>`).join("");
+
+      // Signed-in owner: open the live service report for their pup's latest stay.
+      const currentClientId = () => { try { return (JSON.parse(sessionStorage.getItem("hp_client") || "null") || {}).id; } catch { return null; } };
+      function refreshLiveTag() {
+        const id = currentClientId(); const tag = $("liveTag");
+        if (!id || !tag) return;
+        const stay = window.HP_STAYS.latestFor(id);
+        tag.textContent = !stay ? "No stay yet" : stay.endedAt ? "Report ready" : "● Live now";
+      }
+      $("liveBtn").addEventListener("click", () => {
+        const id = currentClientId();
+        const stay = id && window.HP_STAYS.latestFor(id);
+        if (stay) { location.href = window.HP_STAYS.reportUrl(stay); return; }
+        const t = $("toast"); t.textContent = "No stay yet. Your service report appears here once a stay starts.";
+        t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2600);
+      });
+      window.HP_STAYS.subscribe(refreshLiveTag);
+      new MutationObserver(refreshLiveTag).observe($("clientView"), { attributes: true, attributeFilter: ["class"] });
+      refreshLiveTag();
 
       // Reviews (real ones only, from reviews.js)
       const list = window.HP_REVIEWS || [];

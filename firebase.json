@@ -1,0 +1,67 @@
+{
+  "hosting": [
+    {
+      "site": "happypupsmarin",
+      "public": ".",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        ".git/**",
+        "**/.*/**",
+        "**/node_modules/**",
+        "package.json",
+        "package-lock.json",
+        "**/*.md",
+        "images/dogs/README.txt",
+        "sitter.html",
+        "old-site-redirect/**"
+      ],
+      "cleanUrls": true,
+      "headers": [
+        {
+          "source": "**/*.@(js|css)",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "public, max-age=3600"
+            }
+          ]
+        },
+        {
+          "source": "**/*.@(jpg|jpeg|png|webp)",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "public, max-age=86400"
+            }
+          ]
+        },
+        {
+          "source": "/@(sitter|report)",
+          "headers": [
+            {
+              "key": "X-Robots-Tag",
+              "value": "noindex"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "site": "happy-pups-app",
+      "public": "old-site-redirect",
+      "redirects": [
+        {
+          "source": "/",
+          "destination": "https://happypupsmarin.web.app/",
+          "type": 301
+        },
+        {
+          "source": "/:path*",
+          "destination": "https://happypupsmarin.web.app/:path",
+          "type": 301
+        }
+      ]
+    }
+  ]
+}

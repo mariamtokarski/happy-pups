@@ -1,2 +1,4 @@
-.DS_Store
 *.bmp
+.DS_Store
+node_modules/
+.firebase/
